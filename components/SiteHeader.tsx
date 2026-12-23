@@ -12,7 +12,7 @@ import {DONATE_BUTTON_LABEL, DONATE_HREF, ORG_HREF} from '@/lib/copy'
 
 import styles from './SiteHeader.module.css'
 
-export function SiteHeader({tagline}: {tagline: string}) {
+export function SiteHeader({tagline, showShare = true}: {tagline: string; showShare?: boolean}) {
   const pathname = usePathname()
   const [logoFailed, setLogoFailed] = useState(false)
   const Tagline = pathname === '/' ? 'h1' : 'p'
@@ -42,7 +42,7 @@ export function SiteHeader({tagline}: {tagline: string}) {
         <a href={ORG_HREF} target="_blank" rel="noopener noreferrer" className={styles.orgLink}>
           laforward.org ↗
         </a>
-        <ShareGuide />
+        {showShare && <ShareGuide />}
         <Cta href={DONATE_HREF} external variant="donate" size="compact">
           {DONATE_BUTTON_LABEL}
         </Cta>

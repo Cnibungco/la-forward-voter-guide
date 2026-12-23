@@ -257,3 +257,13 @@ describe('guideSitemap', () => {
     expect(guideSitemap(guide).find((entry) => entry.path === '/guide/blank')).toEqual({path: '/guide/blank'})
   })
 })
+
+describe('guideSitemap while the guide is off', () => {
+  it('lists only the homepage', () => {
+    const region = {slug: 'los-angeles', races: [], measures: [], sections: []} as unknown as GuideRegion
+    const settings = {disclaimer: null, sampleBallotUrl: null, guideVisible: false, updatedAt: '2026-12-23T00:00:00Z'}
+    expect(guideSitemap({regions: [region], specialDistricts: [], settings})).toEqual([
+      {path: '/', lastModified: '2026-12-23T00:00:00Z'},
+    ])
+  })
+})

@@ -14,6 +14,7 @@ import {shellModel} from '@/lib/shellPayload'
 import {pageTopics} from '@/lib/guideSearch'
 import {SCHOOL_DISTRICTS_LABEL} from '@/lib/labels'
 import {breadcrumbStructuredData} from '@/lib/seo'
+import {requireVisibleGuide} from '@/lib/offSeason'
 import {resolvedElectionName, resolvedTrustStatement} from '@/lib/siteSettings'
 
 export const revalidate = 3600
@@ -47,6 +48,7 @@ export async function generateMetadata({params}: DistrictPageProps) {
 export default async function DistrictPage({params}: DistrictPageProps) {
   const {slug} = await params
   const {regions, specialDistricts, settings} = await getGuide()
+  requireVisibleGuide(settings)
   const district = districtBySlug(specialDistricts, slug)
   if (!district) notFound()
   const hintKind = expandableContentKind([district])

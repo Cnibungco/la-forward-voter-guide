@@ -6,6 +6,7 @@ import {CITIES_TITLE, guidePageDescription, guidePageTitle} from '@/lib/copy'
 import {getGuide} from '@/lib/guide'
 import {shellModel} from '@/lib/shellPayload'
 import {TIER_LABELS} from '@/lib/labels'
+import {requireVisibleGuide} from '@/lib/offSeason'
 import {resolvedElectionName} from '@/lib/siteSettings'
 
 export const revalidate = 3600
@@ -20,7 +21,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function CitiesPage() {
-  const {regions, specialDistricts} = await getGuide()
+  const {regions, specialDistricts, settings} = await getGuide()
+  requireVisibleGuide(settings)
   const model = shellModel(regions, specialDistricts)
 
   return (

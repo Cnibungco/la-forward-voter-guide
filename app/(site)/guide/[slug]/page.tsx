@@ -16,6 +16,7 @@ import {guidePageTopics} from '@/lib/guideSearch'
 import {TIER_LABELS} from '@/lib/labels'
 import {hasSlug, regionBySlug} from '@/lib/regions'
 import {breadcrumbStructuredData} from '@/lib/seo'
+import {requireVisibleGuide} from '@/lib/offSeason'
 import {resolvedElectionName, resolvedTrustStatement} from '@/lib/siteSettings'
 
 export const revalidate = 3600
@@ -49,6 +50,7 @@ export async function generateMetadata({params}: RegionPageProps) {
 export default async function RegionPage({params}: RegionPageProps) {
   const {slug} = await params
   const {regions, specialDistricts, settings} = await getGuide()
+  requireVisibleGuide(settings)
   const region = regionBySlug(regions, slug)
   if (!region) notFound()
   const serving = districtsOnCityPage(region, specialDistricts)
