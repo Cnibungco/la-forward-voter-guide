@@ -1,0 +1,55 @@
+.head {
+  font-family: var(--font-heading), sans-serif;
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 1.25;
+  color: var(--color-navy);
+  margin: 0 0 14px;
+}
+
+.label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-navy);
+  margin: 0 0 6px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* 16px text keeps iOS from zooming the page when the field is focused. */
+.input {
+  flex: 1 1 220px;
+  min-width: 0;
+  height: 46px;
+  padding: 0 14px;
+  border: 1.5px solid var(--color-muted);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--color-ink);
+  background: var(--color-surface);
+}
+
+.input:focus {
+  border-color: var(--color-sky);
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.note {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--color-ink-2);
+}
+
+@media (min-width: 860px) {
+  .head {
+    font-size: 28px;
+  }
+}

@@ -155,6 +155,9 @@ export const MAILING_LIST_LABEL = 'Get on our mailing list'
 
 export const MAILING_LIST_HREF = 'https://www.laforward.org/newsletter'
 
+/** Query key the EveryAction form on MAILING_LIST_HREF reads to pre-fill its email field. */
+export const MAILING_LIST_EMAIL_PARAM = 'em'
+
 export const CONTACT_LABEL = 'Contact us'
 
 export const CONTACT_HREF = 'https://www.laforward.org/contact'
@@ -426,7 +429,15 @@ export const OFF_SEASON_IMAGE = {
 export const OFF_SEASON_HEAD = "We're between elections"
 
 export const OFF_SEASON_BODY =
-  "Our last voter guide has wrapped up, and we'll be back with a new one. Join our mailing list to hear when it's ready."
+  "Our last voter guide has wrapped up, and we'll be back with a new one."
+
+export const SUBSCRIBE_HEAD = 'Subscribe to our mailing list to find out when we release our next voter guide'
+
+export const SUBSCRIBE_EMAIL_LABEL = 'Email address'
+
+export const SUBSCRIBE_BUTTON_LABEL = 'Subscribe'
+
+export const SUBSCRIBE_NOTE = "You'll add your name and ZIP code on laforward.org to finish signing up."
 
 export const OFF_SEASON_RESOURCES_HEAD = 'Get ready to vote'
 
