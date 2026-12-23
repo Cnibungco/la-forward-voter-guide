@@ -109,6 +109,22 @@ Official brand hexes live in `app/globals.css` (`#00285a`, `#003da6`,
 `#0681fc`, `#ffa400`, `#ffc845`, `#ffe8b1`). Headings are Barlow Condensed;
 body is Atkinson Hyperlegible Next.
 
+## Between elections
+
+Turn off **Show the voter guide** in Studio → Site Settings. Every guide,
+city, district, ballot, and outside page then sends visitors to the
+homepage, which becomes a short resource page (`OffSeasonLanding`), and the
+sitemap lists only the homepage. Nothing in Sanity is changed or deleted.
+Turn it back on to restore the guide; no deploy is needed either way.
+
+The redirects are temporary (307) on purpose: see `lib/offSeason.ts`. The
+campaign footer stays on in both modes. Off-season copy is in `lib/copy.ts`
+under `OFF_SEASON_*`; the Site Settings announcement shows in both modes.
+
+Before turning it back on for a new election, update last cycle's content in
+Studio (Election name, SEO title and description, Key dates, races) and
+the banner (`public/banner.jpg`, `HERO_IMAGE_ALT`).
+
 ## Ratings
 
 Every published candidate and measure gets a rating. All six badges are

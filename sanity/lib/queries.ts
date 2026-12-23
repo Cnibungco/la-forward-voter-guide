@@ -122,6 +122,7 @@ export const GUIDE_QUERY = defineQuery(`{
     "sections": coalesce(sections, [])[]{${sectionFields}}
   },
   "settings": *[_id == "siteSettings"][0]{
+    guideVisible,
     disclaimer,
     sampleBallotUrl,
     announcement,

@@ -402,3 +402,61 @@ export const DEFAULT_DISCLAIMER =
 export const SAMPLE_BALLOT_LABEL = 'Official LA County sample ballot'
 
 export const COMING_SOON_LABEL = 'Write-up coming soon'
+
+/**
+ * Off-season homepage: what the site shows while "Show the voter guide" is
+ * off in Site Settings. Keep election names and dates out of these, so the
+ * page stays accurate between cycles. For news, use the announcement field.
+ */
+export const OFF_SEASON_TAGLINE = 'Los Angeles Progressive Voter Guide'
+
+export const OFF_SEASON_SEO_TITLE = 'Los Angeles Progressive Voter Guide — LA Forward'
+
+export const OFF_SEASON_SEO_DESCRIPTION =
+  "LA Forward's progressive voter guide for Los Angeles County returns next election. Register to vote, check your registration, and find official ballot information."
+
+/** The banner cropped below its lettering, which names the 2026 election. */
+export const OFF_SEASON_IMAGE = {
+  src: '/banner-off-season.jpg',
+  width: 1920,
+  height: 748,
+  alt: 'Illustration of neighbors walking together and carrying ballots',
+} as const
+
+export const OFF_SEASON_HEAD = "We're between elections"
+
+export const OFF_SEASON_BODY =
+  "Our last voter guide has wrapped up, and we'll be back with a new one. Join our mailing list to hear when it's ready."
+
+export const OFF_SEASON_RESOURCES_HEAD = 'Get ready to vote'
+
+export const OFF_SEASON_RESOURCES = [
+  {
+    href: REGISTER_HREF,
+    label: REGISTER_LABEL,
+    note: 'Register or update your address with the California Secretary of State.',
+  },
+  {
+    href: CHECK_REGISTRATION_HREF,
+    label: CHECK_REGISTRATION_LABEL,
+    note: 'Confirm that your registration is active and your details are right.',
+  },
+  {
+    href: LAVOTE_HREF,
+    label: 'Find your ballot and upcoming elections',
+    note: 'Official information from the LA County Registrar-Recorder/County Clerk.',
+  },
+] as const
+
+export const OFF_SEASON_ABOUT_HEAD = 'About LA Forward'
+
+export const OFF_SEASON_ABOUT_BODY = [
+  'LA Forward is dedicated to democracy. We support policies and power-building to make Los Angeles County a fair, flourishing place for everyone.',
+  "We've been publishing detailed voter guides since we launched in Fall 2016, researched and written by a team of volunteers and staff.",
+  TRANSLATE_NOTE,
+]
+
+export const OFF_SEASON_DONATE_ASK =
+  'More than 75% of our budget comes from small-dollar donations. Help us make the next voter guide.'
+
+export const OFF_SEASON_NOT_FOUND_BODY = 'It may have moved. Head home for voting resources.'

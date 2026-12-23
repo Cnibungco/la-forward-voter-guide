@@ -12,11 +12,16 @@ import {
   HERO_IMAGE_HEIGHT,
   HERO_IMAGE_SRC,
   HERO_IMAGE_WIDTH,
+  OFF_SEASON_IMAGE,
+  OFF_SEASON_SEO_DESCRIPTION,
+  OFF_SEASON_SEO_TITLE,
+  OFF_SEASON_TAGLINE,
   SITE_NAME,
   SITE_URL,
   headerTagline,
 } from '@/lib/copy'
 import {getGuide} from '@/lib/guide'
+import {isGuideVisible} from '@/lib/offSeason'
 import {siteStructuredData} from '@/lib/seo'
 import {resolvedElectionName, resolvedSeoDescription, resolvedSeoTitle} from '@/lib/siteSettings'
 
@@ -39,8 +44,12 @@ export const revalidate = 3600
 
 export async function generateMetadata(): Promise<Metadata> {
   const {settings} = await getGuide()
-  const title = resolvedSeoTitle(settings)
-  const description = resolvedSeoDescription(settings)
+  const visible = isGuideVisible(settings)
+  const title = visible ? resolvedSeoTitle(settings) : OFF_SEASON_SEO_TITLE
+  const description = visible ? resolvedSeoDescription(settings) : OFF_SEASON_SEO_DESCRIPTION
+  const image = visible
+    ? {src: HERO_IMAGE_SRC, width: HERO_IMAGE_WIDTH, height: HERO_IMAGE_HEIGHT, alt: HERO_IMAGE_ALT}
+    : OFF_SEASON_IMAGE
   return {
     metadataBase: new URL(SITE_URL),
     title: {
@@ -55,33 +64,34 @@ export async function generateMetadata(): Promise<Metadata> {
       locale: 'en_US',
       images: [
         {
-          url: HERO_IMAGE_SRC,
-          width: HERO_IMAGE_WIDTH,
-          height: HERO_IMAGE_HEIGHT,
-          alt: HERO_IMAGE_ALT,
+          url: image.src,
+          width: image.width,
+          height: image.height,
+          alt: image.alt,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      images: [HERO_IMAGE_SRC],
+      images: [image.src],
     },
   }
 }
 
 export default async function RootLayout({children}: {children: React.ReactNode}) {
   const {settings} = await getGuide()
-  const electionName = resolvedElectionName(settings)
-  const description = resolvedSeoDescription(settings)
+  const visible = isGuideVisible(settings)
+  const tagline = visible ? headerTagline(resolvedElectionName(settings)) : OFF_SEASON_TAGLINE
+  const description = visible ? resolvedSeoDescription(settings) : OFF_SEASON_SEO_DESCRIPTION
 
   return (
     <html lang="en" className={`${headingFont.variable} ${bodyFont.variable}`} suppressHydrationWarning>
       <body suppressHydrationWarning>
         <JsonLd data={siteStructuredData(description)} />
         <MatchProvider>
-          <SiteHeader tagline={headerTagline(electionName)} />
+          <SiteHeader tagline={tagline} showShare={visible} />
           {children}
-          <DonatePrompt />
+          {visible && <DonatePrompt />}
         </MatchProvider>
         <footer>
           <CampaignDisclaimer />

@@ -47,6 +47,8 @@ export interface SiteAboutParagraph {
  * "use the copy.ts fallback," except the announcement, which hides.
  */
 export interface SiteSettings {
+  /** Only an explicit `false` hides the guide. See lib/offSeason.ts. */
+  guideVisible?: boolean | null
   disclaimer: string | null
   sampleBallotUrl: string | null
   /** Short cycle label, such as "November 2026". Blank uses the app fallback. */

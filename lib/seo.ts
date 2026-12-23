@@ -8,6 +8,7 @@ import {
   TIKTOK_HREF,
 } from '@/lib/copy'
 import {districtsOnCityPage} from '@/lib/districts'
+import {isGuideVisible} from '@/lib/offSeason'
 import type {GuideDistrict, GuideRegion, GuideSection, SiteSettings} from '@/lib/types'
 
 /** Company profile, without the feed-view query used by the on-site link. */
@@ -134,12 +135,18 @@ export interface SitemapEntry {
 /**
  * Public URLs plus the newest edit that shows on that URL.
  * Home, the city index, and outside coverage use the newest stamp in the guide.
+ * While the guide is off, only the homepage is listed; the rest redirect to it.
  */
 export function guideSitemap(guide: {
   regions: GuideRegion[]
   specialDistricts: GuideDistrict[]
   settings: SiteSettings | null
 }): SitemapEntry[] {
+  if (!isGuideVisible(guide.settings)) {
+    const lastModified = latestTimestamp([guide.settings?.updatedAt])
+    return [lastModified ? {path: '/', lastModified} : {path: '/'}]
+  }
+
   const paths = publicGuidePaths(guide.regions, guide.specialDistricts)
   const everything = [
     guide.settings?.updatedAt,

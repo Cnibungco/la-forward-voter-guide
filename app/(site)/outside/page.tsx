@@ -8,6 +8,7 @@ import {OUTSIDE_BODY, OUTSIDE_EYEBROW, OUTSIDE_TITLE, SAMPLE_BALLOT_LABEL, guide
 import {getGuide} from '@/lib/guide'
 import {shellModel} from '@/lib/shellPayload'
 import {isLosAngelesCity, regionByTier} from '@/lib/regions'
+import {requireVisibleGuide} from '@/lib/offSeason'
 import {resolvedElectionName, resolvedSampleBallotUrl, resolvedTrustStatement} from '@/lib/siteSettings'
 
 import styles from './outside.module.css'
@@ -25,6 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function OutsidePage() {
   const {regions, specialDistricts, settings} = await getGuide()
+  requireVisibleGuide(settings)
   const stateRegion = regionByTier(regions, 'state')
   const countyRegion = regionByTier(regions, 'county')
   const laCity = regions.find(isLosAngelesCity)
