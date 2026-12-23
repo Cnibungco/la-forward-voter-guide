@@ -3,11 +3,10 @@ import Image from 'next/image'
 import {Announcement} from '@/components/Announcement'
 import {CommunityLinks} from '@/components/CommunityLinks'
 import {Cta} from '@/components/Cta'
+import {SubscribeBox} from '@/components/SubscribeBox'
 import {
   DONATE_BUTTON_LABEL,
   DONATE_HREF,
-  MAILING_LIST_HREF,
-  MAILING_LIST_LABEL,
   OFF_SEASON_ABOUT_BODY,
   OFF_SEASON_ABOUT_HEAD,
   OFF_SEASON_BODY,
@@ -47,10 +46,9 @@ export function OffSeasonLanding({announcement}: {announcement: ResolvedAnnounce
           {OFF_SEASON_HEAD}
         </h2>
         <p className={styles.body}>{OFF_SEASON_BODY}</p>
-        <Cta href={MAILING_LIST_HREF} external>
-          {MAILING_LIST_LABEL}
-        </Cta>
       </section>
+
+      <SubscribeBox />
 
       <Announcement announcement={announcement} />
 
